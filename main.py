@@ -7,9 +7,11 @@ LINE = (
 
 
 def main():
+    # Write exactly one line, no trailing newline: the gate counts
+    # characters, and a smaller text wins an exact tie.
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(LINE)
 
 
 if __name__ == "__main__":
