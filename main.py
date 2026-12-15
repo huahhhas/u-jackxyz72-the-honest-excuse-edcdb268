@@ -1,25 +1,21 @@
+"""The Honest Excuse: write one line to /output/entry.txt."""
+
 import os
 
-# Round 2 line: the previous entry (perfection in my head, twenty
-# minutes old in reality) landed mid-field, so this one swaps the
-# perfectionism angle for the more universal one — anxiety as a
-# full-time job that crowds out the actual job. The hard part /
-# easy part inversion is the twist; worrying for days instead of
-# starting is the confession most people recognise from their week.
-# Kept "six days" over "all week": a specific, slightly-too-honest
-# number sounds truer than a round one, and the line stays one breath.
 LINE = (
-    "Honestly, I did the hard part — worrying about it for six days — "
-    "and ran out of time for the easy part: doing it."
+    "Sorry it's late \u2014 I kept it open in one of my forty tabs all "
+    "week, which felt like progress until the deadline pointed out "
+    "that tabs don't do work."
 )
 
 
-def main():
-    # Write exactly one line, no trailing newline: the gate counts
-    # characters (1-280), and a smaller text wins an exact tie.
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+def main() -> None:
+    path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
